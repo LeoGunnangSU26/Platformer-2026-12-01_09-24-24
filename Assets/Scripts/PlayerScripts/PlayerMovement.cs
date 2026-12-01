@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    bool dashReady=true;
     private bool isGrounded;
     [SerializeField] float drag = 5f;
     [SerializeField] float moveSpeed = 10f;
@@ -50,7 +51,24 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForceY(500);
         }
     }
+    void OnDash()
+    {
+        Dash();
+    }
+    void Dash()
+    {
+        if(isGrounded&&dashReady)
+        {
+            rb.AddForceX(Mathf.Sign(moveInput.x)*500);
+            dashReady=false;
+            Invoke("ReadyDash",1f);
+        }
 
+    }
+    void ReadyDash()
+    {
+        dashReady=true;
+    }
     void FixedUpdate()
     {
         isGrounded=rb.IsTouching(groundFilter);
